@@ -9,7 +9,7 @@ const fakeFetch = (calls) => async (url, init) => { calls.push({ url, init }); r
 
 test('Worker: reenvía generateContent con la clave del servidor y deja el origen permitido', async () => {
   const calls = [];
-  const res = await worker.fetch(mk('/v1beta/models/gemini-3.5-flash-lite:generateContent'), ENV, fakeFetch(calls));
+  const res = await worker.fetch(mk('/v1beta/models/gemini-3.5-flash-lite:generateContent'), { ...ENV, __fetch: fakeFetch(calls) });
   assert.equal(res.status, 200);
   assert.equal(calls[0].url, 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent');
   assert.equal(calls[0].init.headers['x-goog-api-key'], ENV.GEMINI_API_KEY);
@@ -26,7 +26,7 @@ test('Worker: rechaza otros orígenes, rutas y métodos', async () => {
     mk('/v1beta/files', { method: 'GET' }),
     mk('/v1beta/models/gemini-3.5-flash-lite', { method: 'POST' }),
     mk('/v1beta/models/gemini-3.5-flash-lite:generateContent', { method: 'GET' }),
-  ]) assert.equal((await worker.fetch(req, ENV, fakeFetch(calls))).status, 403);
+  ]) assert.equal((await worker.fetch(req, { ...ENV, __fetch: fakeFetch(calls) })).status, 403);
   assert.equal(calls.length, 0, 'no se llamó a Google');
 });
 
@@ -34,5 +34,5 @@ test('Worker: responde el preflight CORS y avisa si falta la clave', async () =>
   const pre = await worker.fetch(mk('/v1beta/models/gemini-3.5-flash-lite:generateContent', { method: 'OPTIONS' }), ENV);
   assert.equal(pre.status, 204);
   assert.match(pre.headers.get('access-control-allow-headers'), /x-goog-api-key/);
-  assert.equal((await worker.fetch(mk('/v1beta/models/gemini-3.5-flash-lite:generateContent'), {}, fakeFetch([]))).status, 500);
+  assert.equal((await worker.fetch(mk('/v1beta/models/gemini-3.5-flash-lite:generateContent'), { __fetch: fakeFetch([]) })).status, 500);
 });

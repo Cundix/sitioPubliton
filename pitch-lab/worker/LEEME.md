@@ -16,7 +16,7 @@ npx wrangler secret put GEMINI_API_KEY
 ```
 
    El tercer comando te pide la clave de Gemini: pegala ahí (no se muestra y no queda en ningún archivo).
-3. `deploy` imprime la dirección del Worker, algo como `https://publiton-pitch-lab-ia.TU-USUARIO.workers.dev`. Pegala en
+3. `deploy` imprime la dirección del Worker, algo como `https://publiton-pitch-lab-ia.publiton-pitch-lab.workers.dev` (ya desplegado el 2026-11-29). Pegala en
    `pitch-lab/js/config/ia-publica.js` como `IA_PROXY_URL` y subí el cambio a `main`.
 
 Desde ahí, el sitio publicado usa la IA sin pedir clave. Quien ya haya cargado su propia clave sigue usando esa.

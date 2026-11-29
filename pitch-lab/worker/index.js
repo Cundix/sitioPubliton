@@ -20,7 +20,8 @@ export function corsHeaders(origin) {
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...headers } });
 
 export default {
-  async fetch(request, env, fetchImpl = fetch) {
+  async fetch(request, env) {
+    const fetchImpl = env.__fetch || fetch; // `__fetch` solo lo usan las pruebas; el tercer parámetro de Workers es el contexto, no un fetch
     const origins = env.ALLOWED_ORIGINS ? String(env.ALLOWED_ORIGINS).split(',').map((s) => s.trim()) : DEFAULT_ORIGINS;
     const origin = request.headers.get('origin') || '';
     if (!origins.includes(origin)) return json(403, { error: 'Origen no permitido.' });

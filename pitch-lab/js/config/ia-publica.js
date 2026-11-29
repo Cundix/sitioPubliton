@@ -3,5 +3,5 @@
 // Vive como secreto en el servidor intermediario (carpeta worker/, Cloudflare Workers, plan gratuito).
 
 // Dirección del servidor intermediario, p. ej. 'https://publiton-pitch-lab-ia.TU-USUARIO.workers.dev' (sin barra final). Vacía = cada persona carga su clave.
-export const IA_PROXY_URL = '';
+export const IA_PROXY_URL = 'https://publiton-pitch-lab-ia.publiton-pitch-lab.workers.dev';
 export const IA_PUBLICA = ''; // en desuso: no se incluye ninguna clave
