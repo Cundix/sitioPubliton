@@ -1,4 +1,7 @@
-// Clave incluida en el sitio publicado: VACÍA a propósito.
-// Google revoca sola cualquier clave que aparezca en un repositorio público (probado el 2026-11-27: «reported as leaked»),
-// así que la clave no puede ir acá. Para que la IA ande sola en el sitio publicado hace falta un servidor intermediario.
-export const IA_PUBLICA = '';
+// Configuración pública de la IA en el sitio publicado. Nada de esto es secreto.
+// La clave de Gemini NO va acá: Google revoca cualquier clave que aparezca en un repositorio público.
+// Vive como secreto en el servidor intermediario (carpeta worker/, Cloudflare Workers, plan gratuito).
+
+// Dirección del servidor intermediario, p. ej. 'https://publiton-pitch-lab-ia.TU-USUARIO.workers.dev' (sin barra final). Vacía = cada persona carga su clave.
+export const IA_PROXY_URL = '';
+export const IA_PUBLICA = ''; // en desuso: no se incluye ninguna clave

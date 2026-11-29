@@ -11,7 +11,7 @@ import { Settings } from './core/settings.js';
 import { Session } from './core/session.js';
 import { S, allowedEvents } from './core/state-machine.js';
 import { APP_CONFIG } from './config/app-config.js';
-import { IA_PUBLICA } from './config/ia-publica.js';
+import { IA_PROXY_URL, IA_PUBLICA } from './config/ia-publica.js';
 import { BRIEFS } from './config/briefs.js';
 import { UIHub } from './ui/ui-hub.js';
 import { HtmlOverlay } from './ui/html-overlay.js';
@@ -84,6 +84,12 @@ async function main() {
   const keyStore = new AiKeyStore({ session: safeSessionStorage(), local: safeStorage() });
   // Si el sitio se sirve con `npm run start:ia`, la clave está en el servidor (.env) y la IA queda siempre activa, sin pedir nada.
   let aiConfig = APP_CONFIG.ai;
+  const isLocalHost = ['localhost', '127.0.0.1'].includes(location.hostname);
+  // Sitio publicado con servidor intermediario: la IA queda activa sola y la clave nunca llega al navegador (salvo que la persona haya cargado la suya).
+  if (IA_PROXY_URL && !isLocalHost && !keyStore.hasKey) {
+    aiConfig = { ...APP_CONFIG.ai, endpoint: `${IA_PROXY_URL.replace(/[/]$/, '')}/v1beta` };
+    keyStore.useServerKey();
+  }
   try {
     if (!['localhost', '127.0.0.1'].includes(location.hostname)) throw new Error('solo en local');
     const probe = await fetch('./ia-proxy/estado', { cache: 'no-store' });
